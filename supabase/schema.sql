@@ -84,7 +84,8 @@ create table if not exists public.simulations (
 insert into public.simulations (slug, title, description)
 values
   ('pemanasan-air', 'Pemanasan Air', 'Amati perubahan suhu dan gerak partikel saat air dipanaskan.'),
-  ('pencampuran-zat', 'Pencampuran Zat', 'Uji suhu kesetimbangan dua zat dengan Asas Black.')
+  ('pencampuran-zat', 'Pencampuran Zat', 'Uji suhu kesetimbangan dua zat dengan Asas Black.'),
+  ('es-mencair', 'Es Mencair', 'Ikuti es teh di meja: suhu bertahan 0 °C selama es melebur, lalu naik setelah es habis.')
 on conflict (slug) do nothing;
 
 -- ---------------------------------------------------------------------------

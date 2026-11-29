@@ -29,8 +29,9 @@ npm run start
 | `/` | Landing profil: hero + maskot reaktif kursor, spektrum termal, materi unggulan, pratinjau lab, tentang Ira, teaser CMS, CTA |
 | `/materi` | Daftar 5 modul dengan pencarian dan filter kategori |
 | `/materi/[slug]` | Detail materi: tujuan pembelajaran, blok konten, rumus KaTeX, daftar isi, navigasi materi sebelumnya/berikutnya, tautan simulasi |
-| `/simulasi` | Dua lab virtual dalam tab: **Pemanasan Air** dan **Pencampuran Zat (Asas Black)** |
+| `/simulasi` | Tiga lab virtual dalam tab: **Pemanasan Air**, **Pencampuran Zat (Asas Black)**, dan **Es Mencair (kalor lebur)** |
 | `/simulasi?lab=mixing` | Deep link langsung ke lab pencampuran |
+| `/simulasi?lab=ice` | Deep link langsung ke lab es mencair |
 | `/admin/login` | Pratinjau login admin (fase frontend) |
 | `/admin` | Dashboard CMS pratinjau: statistik, tabel materi, pencarian, tambah/edit/hapus |
 
@@ -38,10 +39,15 @@ Halaman 404 kustom tersedia di rute yang tidak dikenal. `sitemap.xml` dan `robot
 
 ## Simulasi
 
-Keduanya memakai engine Canvas 2D ringan (bukan library eksternal) agar tetap mulus di ponsel:
+Semuanya interaktif dan berjalan di browser. Dua lab pertama memakai engine Canvas 2D ringan (bukan library eksternal) agar tetap mulus di ponsel; lab es memakai animasi CSS/Framer Motion:
 
 - **Pemanasan Air** — slider massa, suhu awal, dan daya pemanas; partikel bergerak makin cepat saat suhu naik; perhitungan `Q = m · c · ΔT` dan waktu pemanasan.
 - **Pencampuran Zat** — atur massa/suhu zat A dan B, jalankan pencampuran, lalu lihat suhu kesetimbangan dan neraca energi sesuai Asas Black.
+- **Es Mencair** — es teh di meja: atur suhu ruangan dan massa es, amati suhu yang bertahan 0 °C selama es melebur (`Q = m · L`), lalu naik menuju suhu ruangan setelah es habis.
+
+## Aira, asisten virtual
+
+Karakter mengambang **Aira** tampil di seluruh halaman (dipasang di `app/layout.tsx`). Klik karakternya untuk membuka ruang chat. Aira menjawab dengan basis pengetahuan lokal di `lib/aira.ts` — hanya seputar materi Suhu & Kalor, simulasi, profil Ira, dan cara memakai situs. Pertanyaan di luar topik akan ditolak dengan sopan, tanpa memanggil layanan AI eksternal.
 
 ## Struktur penting
 
@@ -49,7 +55,9 @@ Keduanya memakai engine Canvas 2D ringan (bukan library eksternal) agar tetap mu
 app/(public)/          halaman publik + layout header/footer
 app/admin/             login dan dashboard CMS (pratinjau)
 components/            hero, maskot, kartu materi, formula, reveal
+components/aira/       karakter dan ruang chat Aira
 components/simulations/ engine canvas dan panel kontrol lab
+lib/aira.ts            basis pengetahuan dan pencocokan pertanyaan Aira
 lib/materials.ts       seluruh konten materi + metadata
 app/globals.css        token warna, tipografi, animasi, utilitas termal
 ```
@@ -58,8 +66,8 @@ Palet: latar `#f8fafc`, aksen panas `#ef4444`, aksen dingin `#3b82f6`, gradien b
 
 ## Aset yang menunggu diisi
 
-- Foto/ilustrasi profil Ira: ganti placeholder gradien "IJ" di bagian `#tentang` pada `app/(public)/page.tsx`.
-- Maskot final: SVG saat ini ada di `components/physics-mascot.tsx` dan dapat diganti tanpa mengubah tata letak.
+- Foto profil Ira sudah memakai `public/ira-juwita.png` di bagian `#tentang` pada `app/(public)/page.tsx`.
+- Maskot kelas: SVG ada di `components/physics-mascot.tsx` dan dapat diganti tanpa mengubah tata letak.
 - Cover materi: tambahkan gambar ke kartu di `components/material-card.tsx` bila aset tersedia.
 
 ## Supabase
@@ -94,7 +102,7 @@ SUPABASE_SERVICE_ROLE_KEY=   # hanya server, jangan diekspos ke klien
 
 - `profiles` — profil terhubung `auth.users`, dengan peran `admin`/`editor`.
 - `materials` — judul, slug, ringkasan, kategori, level, konten JSONB, simulasi terkait, status draf/terbit.
-- `simulations` — metadata simulasi (dua simulasi awal sudah di-seed).
+- `simulations` — metadata simulasi (tiga simulasi awal sudah di-seed).
 - Storage bucket `materials` — cover dan gambar materi, baca publik, tulis khusus admin.
 - RLS aktif: publik hanya membaca materi berstatus `published`; operasi tulis memerlukan profil admin.
 

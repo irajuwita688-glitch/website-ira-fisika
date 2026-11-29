@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Quicksand } from "next/font/google";
+import { AiraAssistant } from "@/components/aira/aira-assistant";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import "katex/dist/katex.min.css";
 import "./globals.css";
@@ -62,6 +63,7 @@ export default function RootLayout({
       <body className="min-h-screen antialiased">
         <SmoothScroll />
         {children}
+        <AiraAssistant />
       </body>
     </html>
   );

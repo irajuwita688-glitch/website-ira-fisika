@@ -387,7 +387,7 @@ export function AdminDashboard() {
                   value: rows.filter((row) => row.status === "Draf").length,
                   hint: "belum dipublikasikan",
                 },
-                { label: "Simulasi", value: 2, hint: "terhubung ke materi" },
+                { label: "Simulasi", value: 3, hint: "terhubung ke materi" },
               ].map((stat) => (
                 <div
                   key={stat.label}

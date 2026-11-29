@@ -15,7 +15,7 @@ import { SimulationLab } from "@/components/simulations/simulation-lab";
 export const metadata: Metadata = {
   title: "Lab Simulasi Suhu & Kalor",
   description:
-    "Simulasi pemanasan air dan pencampuran zat untuk membantu memahami suhu, kalor jenis, dan Asas Black secara interaktif.",
+    "Tiga simulasi interaktif: pemanasan air, pencampuran zat, dan es mencair. Pahami suhu, kalor jenis, Asas Black, dan kalor lebur lewat percobaan virtual.",
 };
 
 const guide = [
@@ -42,7 +42,8 @@ export default async function SimulationPage({
   searchParams: Promise<{ lab?: string | string[] }>;
 }) {
   const { lab } = await searchParams;
-  const initialLab = lab === "mixing" ? "mixing" : "heating";
+  const initialLab =
+    lab === "mixing" ? "mixing" : lab === "ice" ? "ice" : "heating";
 
   return (
     <div className="mx-auto w-full max-w-7xl px-5 pb-6 pt-8 sm:px-8">
@@ -65,9 +66,9 @@ export default async function SimulationPage({
             <span className="text-gradient-warm">lihat hasilnya</span>.
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
-            Dua eksperimen virtual untuk Suhu dan Kalor. Tidak perlu alat
+            Tiga eksperimen virtual untuk Suhu dan Kalor. Tidak perlu alat
             laboratorium — cukup geser slider, jalankan pemanas, dan amati
-            perubahan suhu serta gerak partikel.
+            perubahan suhu, gerak partikel, serta es yang mencair.
           </p>
         </div>
 

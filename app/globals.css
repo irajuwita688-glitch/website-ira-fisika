@@ -332,3 +332,45 @@ input[type="range"].thermal-range::-moz-range-track {
     animation: none !important;
   }
 }
+
+/* ---------- Aira, asisten virtual ---------- */
+
+@keyframes aira-blink {
+  0%,
+  90%,
+  100% {
+    transform: scaleY(1);
+  }
+  94% {
+    transform: scaleY(0.12);
+  }
+}
+
+.aira-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: aira-blink 5.6s ease-in-out infinite;
+}
+
+@keyframes aira-flicker {
+  0%,
+  100% {
+    transform: rotate(-3deg) scale(1);
+  }
+  50% {
+    transform: rotate(3deg) scale(1.06);
+  }
+}
+
+.aira-flame {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: aira-flicker 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aira-eyes,
+  .aira-flame {
+    animation: none !important;
+  }
+}

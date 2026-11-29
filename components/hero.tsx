@@ -14,7 +14,7 @@ export function Hero({ materialCount = 5 }: { materialCount?: number }) {
   const reduceMotion = useReducedMotion();
   const stats = [
     { value: String(materialCount), label: "Modul materi" },
-    { value: "2", label: "Simulasi virtual" },
+    { value: "3", label: "Simulasi virtual" },
     { value: "∞", label: "Rasa ingin tahu" },
   ];
 

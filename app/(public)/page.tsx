@@ -14,6 +14,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import { Hero } from "@/components/hero";
 import { MaterialCard } from "@/components/material-card";
 import { Reveal } from "@/components/reveal";
@@ -135,13 +136,14 @@ export default async function HomePage() {
                     bukan hanya membaca <span className="text-gradient-warm">rumusnya</span>.
                   </>
                 }
-                description="Dua simulasi interaktif membantu menjelaskan konsep yang paling sering membuat siswa bingung: kecepatan partikel saat dipanaskan, dan pertukaran kalor saat dua zat dicampur."
+                description="Tiga simulasi interaktif membantu menjelaskan konsep yang paling sering membuat siswa bingung: kecepatan partikel saat dipanaskan, pertukaran kalor saat dua zat dicampur, dan es yang melebur di suhu tetap."
               />
 
               <ul className="mt-6 space-y-3">
                 {[
                   "Geser intensitas api dan lihat termometer bergerak secara real-time.",
                   "Ubah massa serta suhu dua zat, lalu amati suhu kesetimbangannya.",
+                  "Ikuti es teh di meja: suhu bertahan 0 °C sampai seluruh es melebur.",
                   "Cocok dipakai sebagai demonstrasi di kelas maupun belajar mandiri.",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-3 text-sm text-slate-600">
@@ -191,38 +193,35 @@ export default async function HomePage() {
           <Reveal className="lg:sticky lg:top-28">
             <div className="relative">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[36px] border border-white/80 bg-gradient-to-br from-blue-600 via-violet-500 to-orange-500 p-1 shadow-soft">
-                <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-[32px] bg-slate-950/10 p-6">
-                  <div className="absolute inset-0 bg-grid opacity-20" />
-                  <svg
-                    className="absolute -right-16 top-10 h-64 w-64 text-white/15"
-                    viewBox="0 0 200 200"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <circle cx="100" cy="100" r="70" stroke="currentColor" strokeWidth="1.5" />
-                    <circle cx="100" cy="100" r="46" stroke="currentColor" strokeWidth="1.5" />
-                    <circle cx="170" cy="100" r="4" fill="currentColor" />
-                  </svg>
+                <div className="relative h-full overflow-hidden rounded-[32px] bg-slate-900">
+                  <Image
+                    src="/ira-juwita.png"
+                    alt="Ira Juwita, mahasiswa Pendidikan Fisika Universitas Nurul Huda"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 420px"
+                    className="object-cover object-[center_18%]"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/10 to-slate-950/30" />
+                  <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.07]" />
 
-                  <div className="relative flex justify-between">
+                  <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-4">
                     <span className="rounded-full border border-white/25 bg-white/15 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur">
                       Profil
                     </span>
                     <span className="rounded-full border border-white/25 bg-white/15 px-3 py-1.5 text-[10px] font-medium text-white/85 backdrop-blur">
-                      Foto menyusul
+                      Ira Juwita
                     </span>
                   </div>
 
-                  <div className="relative">
-                    <p className="font-display text-[5rem] font-bold leading-none text-white/90">
-                      IJ
+                  <div className="absolute inset-x-0 bottom-0 p-5">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/60">
+                      Pendidikan Fisika
                     </p>
-                    <p className="mt-3 text-sm font-medium text-white/80">
-                      Area foto profil / ilustrasi
+                    <p className="mt-1 font-display text-xl font-bold text-white">
+                      Universitas Nurul Huda
                     </p>
-                    <p className="mt-1 text-[11px] leading-relaxed text-white/55">
-                      Placeholder untuk aset .svg, .png, atau animasi Lottie yang
-                      akan diunggah melalui CMS.
+                    <p className="mt-1 text-[11px] text-white/55">
+                      Ruang belajar Suhu &amp; Kalor
                     </p>
                   </div>
                 </div>
@@ -406,7 +405,7 @@ export default async function HomePage() {
                       <div>
                         <p className="text-xs font-semibold text-white">Daftar materi</p>
                         <p className="mt-0.5 text-[10px] text-white/40">
-                          5 modul · 2 simulasi terhubung
+                          5 modul · 3 simulasi terhubung
                         </p>
                       </div>
                       <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-slate-900">
@@ -444,7 +443,7 @@ export default async function HomePage() {
                     <div className="mt-4 grid grid-cols-3 gap-2">
                       {[
                         { label: "Materi", value: "5" },
-                        { label: "Simulasi", value: "2" },
+                        { label: "Simulasi", value: "3" },
                         { label: "Draf", value: "0" },
                       ].map((stat) => (
                         <div
