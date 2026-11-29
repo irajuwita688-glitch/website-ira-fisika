@@ -1,0 +1,113 @@
+# Ira Juwita — Ruang Belajar Suhu & Kalor
+
+Situs profil interaktif dan media pembelajaran fisika untuk Ira Juwita (Universitas Nurul Huda). Dibangun dengan Next.js App Router, Tailwind CSS v4, Framer Motion, dan KaTeX.
+
+Fokus fase ini adalah **frontend lengkap yang bisa dilihat dan dicoba**, ditambah fondasi Supabase Auth. Integrasi database materi dan storage dilanjutkan pada tahap berikutnya.
+
+## Menjalankan proyek
+
+```bash
+npm install
+npm run dev
+```
+
+Buka <http://localhost:3000>.
+
+Build produksi:
+
+```bash
+npm run build
+npm run start
+```
+
+> Jika PowerShell memblokir `npm.ps1`, gunakan `npm.cmd run dev`.
+
+## Halaman
+
+| Rute | Isi |
+| --- | --- |
+| `/` | Landing profil: hero + maskot reaktif kursor, spektrum termal, materi unggulan, pratinjau lab, tentang Ira, teaser CMS, CTA |
+| `/materi` | Daftar 5 modul dengan pencarian dan filter kategori |
+| `/materi/[slug]` | Detail materi: tujuan pembelajaran, blok konten, rumus KaTeX, daftar isi, navigasi materi sebelumnya/berikutnya, tautan simulasi |
+| `/simulasi` | Dua lab virtual dalam tab: **Pemanasan Air** dan **Pencampuran Zat (Asas Black)** |
+| `/simulasi?lab=mixing` | Deep link langsung ke lab pencampuran |
+| `/admin/login` | Pratinjau login admin (fase frontend) |
+| `/admin` | Dashboard CMS pratinjau: statistik, tabel materi, pencarian, tambah/edit/hapus |
+
+Halaman 404 kustom tersedia di rute yang tidak dikenal. `sitemap.xml` dan `robots.txt` dibuat otomatis; area `/admin` tidak diindeks.
+
+## Simulasi
+
+Keduanya memakai engine Canvas 2D ringan (bukan library eksternal) agar tetap mulus di ponsel:
+
+- **Pemanasan Air** — slider massa, suhu awal, dan daya pemanas; partikel bergerak makin cepat saat suhu naik; perhitungan `Q = m · c · ΔT` dan waktu pemanasan.
+- **Pencampuran Zat** — atur massa/suhu zat A dan B, jalankan pencampuran, lalu lihat suhu kesetimbangan dan neraca energi sesuai Asas Black.
+
+## Struktur penting
+
+```
+app/(public)/          halaman publik + layout header/footer
+app/admin/             login dan dashboard CMS (pratinjau)
+components/            hero, maskot, kartu materi, formula, reveal
+components/simulations/ engine canvas dan panel kontrol lab
+lib/materials.ts       seluruh konten materi + metadata
+app/globals.css        token warna, tipografi, animasi, utilitas termal
+```
+
+Palet: latar `#f8fafc`, aksen panas `#ef4444`, aksen dingin `#3b82f6`, gradien biru → violet → oranye → merah. Font Inter (teks) dan Quicksand (judul).
+
+## Aset yang menunggu diisi
+
+- Foto/ilustrasi profil Ira: ganti placeholder gradien "IJ" di bagian `#tentang` pada `app/(public)/page.tsx`.
+- Maskot final: SVG saat ini ada di `components/physics-mascot.tsx` dan dapat diganti tanpa mengubah tata letak.
+- Cover materi: tambahkan gambar ke kartu di `components/material-card.tsx` bila aset tersedia.
+
+## Supabase
+
+Fondasi Supabase sudah disiapkan dan **otomatis aktif** ketika environment variable tersedia. Tanpa kredensial, situs tetap berjalan dengan konten statis dan login admin dalam mode pratinjau.
+
+### Menyiapkan proyek
+
+1. Buat proyek baru di [Supabase](https://supabase.com).
+2. Buka **SQL Editor**, tempel isi `supabase/schema.sql`, lalu jalankan.
+3. Buka **Authentication → Users → Add user**, buat akun Ira dengan email dan kata sandi. Trigger `handle_new_user` otomatis membuat profil admin.
+4. Salin `.env.example` menjadi `.env.local`, isi `NEXT_PUBLIC_SUPABASE_URL` dan `NEXT_PUBLIC_SUPABASE_ANON_KEY` dari **Project Settings → API**.
+5. Jalankan ulang `npm run dev` (atau build ulang untuk produksi).
+
+Dengan konfigurasi aktif:
+
+- `/admin/login` memakai Supabase Auth (email + kata sandi).
+- `proxy.ts` menyegarkan sesi, memeriksa peran `admin`, dan mengalihkan pengunjung tanpa akses dari `/admin` ke halaman login.
+- Pengguna yang sudah masuk dan membuka `/admin/login` diarahkan kembali ke dashboard.
+- Tombol keluar mengakhiri sesi Supabase.
+- Status “Supabase” di sidebar dashboard berubah menjadi **Terhubung**.
+
+### Variabel lingkungan
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=   # hanya server, jangan diekspos ke klien
+```
+
+### Skema yang tersedia
+
+- `profiles` — profil terhubung `auth.users`, dengan peran `admin`/`editor`.
+- `materials` — judul, slug, ringkasan, kategori, level, konten JSONB, simulasi terkait, status draf/terbit.
+- `simulations` — metadata simulasi (dua simulasi awal sudah di-seed).
+- Storage bucket `materials` — cover dan gambar materi, baca publik, tulis khusus admin.
+- RLS aktif: publik hanya membaca materi berstatus `published`; operasi tulis memerlukan profil admin.
+
+### Yang masih lokal
+
+Dashboard saat ini masih memakai data dari `lib/materials.ts` dan menyimpan perubahan di memori browser. Langkah migrasi berikutnya:
+
+1. Ganti pembacaan `lib/materials.ts` di halaman publik dengan query `materials` (dengan fallback statis).
+2. Sambungkan form tambah/edit/hapus di dashboard ke tabel `materials`.
+3. Tambahkan upload cover ke bucket `materials`.
+4. Pindahkan konten lima modul ke database melalui seed atau editor CMS.
+
+
+## Deployment
+
+Deploy ke Vercel, lalu tambahkan environment variable Supabase di dashboard Vercel. Ubah `metadataBase` di `app/layout.tsx` dan domain pada `app/sitemap.ts` / `app/robots.ts` jika memakai domain kustom.
