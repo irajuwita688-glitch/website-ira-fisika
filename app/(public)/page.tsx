@@ -192,16 +192,16 @@ export default async function HomePage() {
         <div className="grid items-start gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <Reveal className="lg:sticky lg:top-28">
             <div className="relative">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[36px] border border-white/80 bg-gradient-to-br from-blue-600 via-violet-500 to-orange-500 p-1 shadow-soft">
+              <div className="relative aspect-[3/4] overflow-hidden rounded-[36px] border border-white/80 bg-gradient-to-br from-blue-600 via-violet-500 to-orange-500 p-1 shadow-soft">
                 <div className="relative h-full overflow-hidden rounded-[32px] bg-slate-900">
                   <Image
                     src="/ira-juwita.png"
                     alt="Ira Juwita, mahasiswa Pendidikan Fisika Universitas Nurul Huda"
                     fill
-                    sizes="(max-width: 1024px) 100vw, 420px"
-                    className="object-cover object-[center_18%]"
+                    sizes="(max-width: 1024px) 100vw, 460px"
+                    className="object-cover object-center"
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/10 to-slate-950/30" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-slate-950/15" />
                   <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.07]" />
 
                   <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-4">
