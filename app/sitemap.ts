@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 import { getPublishedMaterials } from "@/lib/content";
+import { SITE_URL } from "@/lib/site";
 
-const BASE_URL = "https://ira-fisika.vercel.app";
+const BASE_URL = SITE_URL;
 
 export const revalidate = 300;
 

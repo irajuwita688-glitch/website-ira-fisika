@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Quicksand } from "next/font/google";
 import { AiraAssistant } from "@/components/aira/aira-assistant";
 import { SmoothScroll } from "@/components/smooth-scroll";
+import { SITE_URL } from "@/lib/site";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 
@@ -18,7 +19,7 @@ const quicksand = Quicksand({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ira-fisika.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Ira Juwita — Ruang Belajar Suhu & Kalor",
     template: "%s · Ira Juwita",
