@@ -1,5 +1,7 @@
 import { ArrowUpRight, GraduationCap, Mail } from "lucide-react";
 import Link from "next/link";
+import { ContactTrigger } from "@/components/contact/contact-provider";
+import { CONTACT_EMAIL } from "@/lib/contact";
 
 const explore = [
   { href: "/materi", label: "Daftar materi" },
@@ -51,14 +53,19 @@ export function SiteFooter() {
                 <GraduationCap className="h-3.5 w-3.5 text-blue-600" />
                 Universitas Nurul Huda
               </span>
-              <a
-                href="mailto:ira.juwita@example.com"
-                className="inline-flex items-center gap-2 rounded-full border border-slate-900/8 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 transition hover:border-slate-900/20"
-              >
+              <ContactTrigger className="inline-flex items-center gap-2 rounded-full border border-slate-900/8 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 transition hover:border-slate-900/20">
                 <Mail className="h-3.5 w-3.5 text-red-500" />
-                Hubungi
-              </a>
+                Sapa &amp; beri saran
+              </ContactTrigger>
             </div>
+            <p className="mt-3 text-xs text-slate-500">
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="font-medium text-slate-600 underline decoration-slate-300 underline-offset-4 transition hover:text-slate-900"
+              >
+                {CONTACT_EMAIL}
+              </a>
+            </p>
           </div>
 
           <div>

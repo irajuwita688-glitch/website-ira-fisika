@@ -15,12 +15,14 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import { ContactTrigger } from "@/components/contact/contact-provider";
 import { Hero } from "@/components/hero";
 import { MaterialCard } from "@/components/material-card";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { SimulationPreview } from "@/components/simulation-preview";
 import { ThermalScale } from "@/components/thermal-scale";
+import { CONTACT_EMAIL } from "@/lib/contact";
 import { getPublishedMaterials } from "@/lib/content";
 
 export const revalidate = 300;
@@ -313,13 +315,10 @@ export default async function HomePage() {
             </dl>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <a
-                href="mailto:ira.juwita@example.com"
-                className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
-              >
+              <ContactTrigger className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800">
                 <Mail className="h-4 w-4" />
                 Sapa saya
-              </a>
+              </ContactTrigger>
               <Link
                 href="/materi"
                 className="inline-flex items-center gap-2 rounded-full border border-slate-900/10 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:border-slate-900/25"
@@ -328,6 +327,15 @@ export default async function HomePage() {
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
+            <p className="mt-4 text-xs text-slate-500">
+              Suka, punya saran, atau ingin bertanya?{" "}
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="font-semibold text-slate-700 underline decoration-slate-300 underline-offset-4 transition hover:text-red-600 hover:decoration-red-300"
+              >
+                {CONTACT_EMAIL}
+              </a>
+            </p>
           </Reveal>
         </div>
       </section>
@@ -520,6 +528,7 @@ export default async function HomePage() {
             "@type": "Person",
             name: "Ira Juwita",
             jobTitle: "Mahasiswa Pendidikan Fisika",
+            email: CONTACT_EMAIL,
             affiliation: {
               "@type": "CollegeOrUniversity",
               name: "Universitas Nurul Huda",

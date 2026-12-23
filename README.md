@@ -116,6 +116,15 @@ Dashboard saat ini masih memakai data dari `lib/materials.ts` dan menyimpan peru
 4. Pindahkan konten lima modul ke database melalui seed atau editor CMS.
 
 
+## Kontak & saran lewat email
+
+Tombol **Sapa saya** di bagian Tentang dan **Sapa & beri saran** di footer membuka formulir kontak. Pesan dikirim ke `irajuwita688@gmail.com` lewat `POST /api/contact` (`app/api/contact/route.ts`).
+
+- **FormSubmit (default, tanpa API key)** — pengiriman pertama ke alamat tujuan memicu email aktivasi; klik tautan *Activate Form* di kotak masuk pemilik sekali saja, setelah itu semua pesan pengunjung langsung masuk ke inbox.
+- **Resend (opsional)** — isi `RESEND_API_KEY` (dan `CONTACT_FROM_EMAIL` bila domain sudah diverifikasi) untuk mengirim langsung dari server.
+- **Cadangan** — bila layanan otomatis gagal/belum aktif, formulir menawarkan tombol untuk mengirim lewat aplikasi email pengunjung (`mailto:` dengan subjek dan isi yang sudah terisi) atau menyalin alamat email.
+- Alamat tujuan dapat diganti lewat `NEXT_PUBLIC_CONTACT_EMAIL` / `CONTACT_TO_EMAIL`.
+
 ## Deployment
 
 Deploy ke Vercel, lalu tambahkan environment variable Supabase di dashboard Vercel. Ubah `metadataBase` di `app/layout.tsx` dan domain pada `app/sitemap.ts` / `app/robots.ts` jika memakai domain kustom.
