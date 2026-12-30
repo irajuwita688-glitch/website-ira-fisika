@@ -9,7 +9,7 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: "Materi Suhu & Kalor",
   description:
-    "Lima modul Suhu dan Kalor: pengertian suhu, skala termometer, kalor jenis, Asas Black, dan perpindahan kalor.",
+    "Enam modul Suhu dan Kalor: pengertian suhu, skala termometer, pemuaian zat, kalor jenis, Asas Black, dan perpindahan kalor — lengkap dengan analogi, mini simulasi, dan kuis.",
 };
 
 export default async function MaterialsPage() {
@@ -37,8 +37,8 @@ export default async function MaterialsPage() {
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
             Disusun berurutan, dari memahami apa yang diukur termometer sampai
-            menghitung laju perpindahan kalor. Setiap modul dilengkapi rumus,
-            contoh soal, dan kaitan ke simulasi.
+            menghitung laju perpindahan kalor. Setiap sub-bab dilengkapi analogi
+            sehari-hari, mini simulasi, rumus bertahap, contoh soal, dan kuis.
           </p>
         </div>
 
@@ -46,7 +46,7 @@ export default async function MaterialsPage() {
           {[
             { icon: BookOpen, value: String(materials.length), label: "Modul" },
             { icon: Sigma, value: "KaTeX", label: "Rumus" },
-            { icon: FlaskConical, value: "2", label: "Simulasi" },
+            { icon: FlaskConical, value: "9", label: "Lab" },
           ].map((item) => {
             const Icon = item.icon;
             return (

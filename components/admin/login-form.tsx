@@ -24,10 +24,12 @@ export function LoginForm() {
   const [visible, setVisible] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
 
   const onSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
     setError(null);
+    setNotice(null);
 
     if (!email.includes("@") || email.length < 5) {
       setError("Masukkan alamat email yang valid.");
@@ -49,10 +51,11 @@ export function LoginForm() {
 
     try {
       const supabase = createClient();
-      const { error: signInError } = await supabase.auth.signInWithPassword({
-        email,
-        password,
-      });
+      const { data: signInData, error: signInError } =
+        await supabase.auth.signInWithPassword({
+          email,
+          password,
+        });
 
       if (signInError) {
         const message = signInError.message.toLowerCase();
@@ -67,10 +70,63 @@ export function LoginForm() {
         return;
       }
 
+      // Hanya akun dengan profiles.role = 'admin' yang boleh membuka dashboard.
+      const userId = signInData.user?.id;
+      const { data: profile } = userId
+        ? await supabase
+            .from("profiles")
+            .select("role")
+            .eq("id", userId)
+            .maybeSingle()
+        : { data: null };
+
+      if (profile?.role !== "admin") {
+        await supabase.auth.signOut();
+        setError("Akun ini tidak memiliki akses admin. Hubungi pemilik situs.");
+        setLoading(false);
+        return;
+      }
+
       router.replace("/admin");
       router.refresh();
     } catch {
       setError("Supabase tidak dapat dihubungi. Periksa koneksi lalu coba lagi.");
+      setLoading(false);
+    }
+  };
+
+  const onForgotPassword = async () => {
+    setError(null);
+    setNotice(null);
+
+    if (!email.includes("@") || email.length < 5) {
+      setError("Isi alamat email terlebih dahulu, lalu klik “Lupa kata sandi?”.");
+      return;
+    }
+    if (!isSupabaseConfigured) {
+      setNotice(
+        "Mode pratinjau belum memakai Supabase Auth — gunakan email dan kata sandi apa pun (min. 6 karakter).",
+      );
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const supabase = createClient();
+      const { error: resetError } = await supabase.auth.resetPasswordForEmail(
+        email,
+        { redirectTo: `${window.location.origin}/admin/login` },
+      );
+      if (resetError) {
+        setError("Tautan atur ulang belum bisa dikirim. Coba lagi beberapa saat.");
+      } else {
+        setNotice(
+          `Jika email terdaftar, tautan atur ulang kata sandi sudah dikirim ke ${email}. Periksa kotak masuk dan folder spam.`,
+        );
+      }
+    } catch {
+      setError("Supabase tidak dapat dihubungi. Periksa koneksi lalu coba lagi.");
+    } finally {
       setLoading(false);
     }
   };
@@ -98,8 +154,8 @@ export function LoginForm() {
         </div>
 
         <p className="mt-4 text-sm leading-relaxed text-slate-500">
-          Kelola materi, unggah aset, dan perbarui modul Suhu &amp; Kalor dari
-          satu tempat.
+          Kelola modul Suhu &amp; Kalor, tulis artikel fisika, dan pantau
+          statistik pengunjung dari satu tempat.
         </p>
 
         <form onSubmit={onSubmit} className="mt-6 space-y-4">
@@ -169,7 +225,9 @@ export function LoginForm() {
             </label>
             <button
               type="button"
-              className="text-xs font-semibold text-blue-600 transition hover:text-blue-700"
+              onClick={() => void onForgotPassword()}
+              disabled={loading}
+              className="text-xs font-semibold text-blue-600 transition hover:text-blue-700 disabled:opacity-50"
             >
               Lupa kata sandi?
             </button>
@@ -177,11 +235,23 @@ export function LoginForm() {
 
           {error && (
             <motion.p
+              role="alert"
               initial={{ opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
               className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-red-600"
             >
               {error}
+            </motion.p>
+          )}
+
+          {notice && (
+            <motion.p
+              role="status"
+              initial={{ opacity: 0, y: -4 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="rounded-xl border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-medium text-blue-700"
+            >
+              {notice}
             </motion.p>
           )}
 
@@ -224,14 +294,15 @@ export function LoginForm() {
             {isSupabaseConfigured ? (
               <>
                 <strong className="font-semibold">Supabase Auth aktif.</strong>{" "}
-                Masuk memakai akun yang terdaftar di proyek Supabase. Data materi
-                masih disimpan di browser sampai migrasi konten selesai.
+                Masuk memakai akun dengan peran admin di proyek Supabase. Materi,
+                artikel, dan statistik pengunjung tersimpan di database.
               </>
             ) : (
               <>
-                <strong className="font-semibold">Pratinjau frontend.</strong> Form
-                ini belum terhubung ke Supabase Auth. Masukkan email dan kata sandi
-                apa pun (min. 6 karakter) untuk melihat dashboard.
+                <strong className="font-semibold">Mode pratinjau.</strong> Form ini
+                belum terhubung ke Supabase Auth. Masukkan email dan kata sandi apa
+                pun (min. 6 karakter) untuk mencoba dashboard — perubahan hanya
+                tersimpan di memori browser dan statistik belum mencatat data.
               </>
             )}
           </p>

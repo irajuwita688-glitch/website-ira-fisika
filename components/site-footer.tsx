@@ -4,16 +4,18 @@ import { ContactTrigger } from "@/components/contact/contact-provider";
 import { CONTACT_EMAIL } from "@/lib/contact";
 
 const explore = [
-  { href: "/materi", label: "Daftar materi" },
+  { href: "/materi", label: "Semua materi" },
   { href: "/materi/suhu-dan-pengukurannya", label: "Suhu & pengukuran" },
   { href: "/materi/asas-black", label: "Asas Black" },
-  { href: "/simulasi", label: "Simulasi virtual" },
+  { href: "/simulasi", label: "Lab simulasi 3D" },
+  { href: "/berita", label: "Berita & artikel" },
 ];
 
 const about = [
-  { href: "/#tentang", label: "Profil Ira" },
-  { href: "/#simulasi", label: "Cara memakai simulasi" },
+  { href: "/tentang", label: "Profil Ira" },
+  { href: "/simulasi", label: "Cara memakai lab simulasi" },
   { href: "/admin/login", label: "Ruang admin" },
+  { href: "/admin/login", label: "Kelola artikel & statistik" },
 ];
 
 export function SiteFooter() {
@@ -45,8 +47,9 @@ export function SiteFooter() {
             </div>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-600">
               Ruang belajar fisika yang hangat dan menyenangkan. Dibangun untuk
-              membantu siswa memahami Suhu dan Kalor lewat eksperimen virtual
-              yang bisa dicoba dari mana saja.
+              membantu siswa memahami Suhu dan Kalor lewat materi runtut, lab
+              simulasi 3D, kuis, dan eksperimen virtual yang bisa dicoba dari
+              mana saja.
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
               <span className="inline-flex items-center gap-2 rounded-full border border-slate-900/8 bg-white px-3 py-1.5 text-xs font-medium text-slate-600">
@@ -74,7 +77,7 @@ export function SiteFooter() {
             </p>
             <ul className="mt-4 space-y-2.5">
               {explore.map((item) => (
-                <li key={item.href}>
+                <li key={item.label}>
                   <Link
                     href={item.href}
                     className="group inline-flex items-center gap-1.5 text-sm text-slate-600 transition hover:text-slate-900"
@@ -93,7 +96,7 @@ export function SiteFooter() {
             </p>
             <ul className="mt-4 space-y-2.5">
               {about.map((item) => (
-                <li key={item.href}>
+                <li key={item.label}>
                   <Link
                     href={item.href}
                     className="text-sm text-slate-600 transition hover:text-slate-900"
@@ -121,7 +124,7 @@ export function SiteFooter() {
           <p>© {new Date().getFullYear()} Ira Juwita. Dibuat untuk pembelajaran.</p>
           <p className="flex items-center gap-2">
             <span className="inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
-            Next.js · Tailwind CSS · Framer Motion · Supabase
+            Next.js · Tailwind CSS · Framer Motion · Three.js · Supabase
           </p>
         </div>
       </div>

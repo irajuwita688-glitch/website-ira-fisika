@@ -8,6 +8,7 @@ export function SectionHeading({
   align = "left",
   action,
   className,
+  as: Heading = "h2",
 }: {
   eyebrow?: string;
   title: ReactNode;
@@ -15,6 +16,8 @@ export function SectionHeading({
   align?: "left" | "center";
   action?: ReactNode;
   className?: string;
+  /** Pakai "h1" bila judul ini adalah judul utama halaman. */
+  as?: "h1" | "h2";
 }) {
   return (
     <div
@@ -31,9 +34,9 @@ export function SectionHeading({
             {eyebrow}
           </span>
         )}
-        <h2 className="mt-3 text-3xl font-bold leading-tight text-slate-900 sm:text-4xl">
+        <Heading className="mt-3 text-3xl font-bold leading-tight text-slate-900 sm:text-4xl">
           {title}
-        </h2>
+        </Heading>
         {description && (
           <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
             {description}

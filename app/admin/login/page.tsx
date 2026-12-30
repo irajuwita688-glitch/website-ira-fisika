@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, BookOpen, Layers, PenLine, ShieldCheck } from "lucide-react";
+import { ArrowLeft, BarChart3, BookOpen, PenLine, ShieldCheck } from "lucide-react";
 import { LoginForm } from "@/components/admin/login-form";
 
 export const metadata: Metadata = {
@@ -42,21 +42,22 @@ export default function AdminLoginPage() {
         <div className="relative max-w-md">
           <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/75">
             <ShieldCheck className="h-3 w-3" />
-            CMS internal
+            Ruang admin
           </span>
           <h2 className="mt-5 font-display text-4xl font-bold leading-tight text-white">
             Satu tempat untuk <br />
-            semua materi fisika.
+            materi, artikel, dan statistik.
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-white/55">
-            Tulis modul baru, perbarui isi, dan unggah aset pendukung tanpa
-            menyentuh kode. Perubahan langsung tampil di halaman belajar siswa.
+            Tulis modul dan artikel fisika, atur status terbit, lalu pantau
+            halaman populer tanpa menyentuh kode. Perubahan langsung tampil di
+            halaman belajar siswa.
           </p>
 
           <div className="mt-8 space-y-3">
             {[
-              { icon: PenLine, label: "Editor materi & rumus" },
-              { icon: Layers, label: "Kelola simulasi terhubung" },
+              { icon: PenLine, label: "Editor materi & artikel" },
+              { icon: BarChart3, label: "Statistik pengunjung ramah privasi" },
               { icon: BookOpen, label: "Publikasi sekali klik" },
             ].map((item) => {
               const Icon = item.icon;

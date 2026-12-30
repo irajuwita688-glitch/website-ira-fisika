@@ -3,6 +3,7 @@ import {
   ArrowRight,
   BookOpen,
   Clock,
+  Expand,
   Flame,
   Gauge,
   GraduationCap,
@@ -17,12 +18,20 @@ import { notFound } from "next/navigation";
 import { InlineFormula } from "@/components/formula";
 import { MaterialContent } from "@/components/material-content";
 import {
+  MaterialActions,
+  ReadingProgressBar,
+  ReadingStatus,
+} from "@/components/material-reading-tools";
+import { Quiz } from "@/components/quiz";
+import {
   getAdjacentMaterials,
   getMaterialBySlug,
   getMaterialSlugs,
   getPublishedMaterials,
 } from "@/lib/content";
 import type { MaterialIcon } from "@/lib/materials";
+import { getQuiz } from "@/lib/quizzes";
+import { SITE_URL } from "@/lib/site";
 import { slugify } from "@/lib/utils";
 
 export const revalidate = 300;
@@ -33,6 +42,7 @@ const icons = {
   flame: Flame,
   scale: Scale,
   waves: Waves,
+  expand: Expand,
 } satisfies Record<MaterialIcon, typeof Thermometer>;
 
 const covers = {
@@ -63,6 +73,7 @@ export async function generateMetadata({
   return {
     title: material.title,
     description: material.summary,
+    alternates: { canonical: `${SITE_URL}/materi/${material.slug}` },
     openGraph: {
       title: `${material.title} · Ira Juwita`,
       description: material.summary,
@@ -95,9 +106,11 @@ export default async function MaterialDetailPage({
   const others = allMaterials
     .filter((item) => item.slug !== material.slug)
     .slice(0, 3);
+  const quiz = getQuiz(material.slug);
 
   return (
     <div className="mx-auto w-full max-w-7xl px-5 pb-10 pt-8 sm:px-8">
+      <ReadingProgressBar slug={material.slug} />
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
         <Link href="/" className="transition hover:text-slate-900">
           Beranda
@@ -174,8 +187,8 @@ export default async function MaterialDetailPage({
         </div>
       </header>
 
-      <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <article>
+      <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <article className="min-w-0">
           <div className="rounded-[28px] border border-slate-900/8 bg-white p-5 shadow-sm sm:p-7">
             <div className="flex items-center gap-2">
               <span className="grid h-8 w-8 place-items-center rounded-xl bg-slate-900 text-white">
@@ -205,9 +218,14 @@ export default async function MaterialDetailPage({
             </ul>
           </div>
 
-          <div className="mt-7">
-            <MaterialContent blocks={material.content} />
+          <div id="materi-awal" className="mt-7 scroll-mt-28">
+            <MaterialContent blocks={material.content} slug={material.slug} />
           </div>
+          <div id="materi-selesai" aria-hidden="true" />
+
+          <MaterialActions slug={material.slug} title={material.title} />
+
+          {quiz.length > 0 && <Quiz slug={material.slug} questions={quiz} />}
 
           <div className="mt-10 grid gap-3 sm:grid-cols-2">
             {previous ? (
@@ -262,6 +280,8 @@ export default async function MaterialDetailPage({
         </article>
 
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
+          <ReadingStatus slug={material.slug} />
+
           {material.simulation && (
             <div className="relative overflow-hidden rounded-[24px] border border-slate-900/8 bg-slate-950 p-5 shadow-soft">
               <div className="absolute -right-6 -top-8 h-28 w-28 rounded-full bg-orange-500/30 blur-2xl" />

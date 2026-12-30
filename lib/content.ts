@@ -23,11 +23,13 @@ const COLUMNS = [
   "content",
   "simulation_label",
   "simulation_href",
+  "status",
   "updated_at",
   "created_at",
 ].join(", ");
 
-type MaterialRow = {
+export type MaterialRow = {
+  id?: string;
   slug: string;
   title: string;
   summary: string | null;
@@ -42,13 +44,21 @@ type MaterialRow = {
   content: unknown;
   simulation_label: string | null;
   simulation_href: string | null;
+  status?: string | null;
   updated_at: string | null;
   created_at: string | null;
 };
 
 const LEVELS = ["Pemula", "Menengah", "Lanjutan"] as const;
 const ACCENTS = ["cool", "warm", "mixed"] as const;
-const ICONS: MaterialIcon[] = ["thermometer", "gauge", "flame", "scale", "waves"];
+const ICONS: MaterialIcon[] = [
+  "thermometer",
+  "gauge",
+  "flame",
+  "scale",
+  "waves",
+  "expand",
+];
 
 const CONTENT_TYPES = new Set([
   "paragraph",
@@ -120,7 +130,7 @@ function formatDate(value: string | null): string {
   });
 }
 
-function mapRow(row: MaterialRow): Material | null {
+export function mapMaterialRow(row: MaterialRow): Material | null {
   if (!row.slug || !row.title) return null;
 
   const level = LEVELS.includes(row.level as (typeof LEVELS)[number])
@@ -166,19 +176,43 @@ export const getPublishedMaterials = cache(async (): Promise<Material[]> => {
     const supabase = createPublicClient();
     if (!supabase) return staticMaterials;
 
+    // Ambil semua baris (termasuk draf) agar draf yang menimpa modul bawaan
+    // bisa menyembunyikannya dari publik, lalu gabungkan dengan modul statis.
     const { data, error } = await supabase
       .from("materials")
       .select(COLUMNS)
-      .eq("status", "published")
       .order("created_at", { ascending: true });
 
-    if (error || !data || data.length === 0) return staticMaterials;
+    if (error || !data) return staticMaterials;
 
     const mapped = (data as unknown as MaterialRow[])
-      .map(mapRow)
-      .filter((material): material is Material => material !== null);
+      .map((row) => ({ row, material: mapMaterialRow(row) }))
+      .filter(
+        (item): item is { row: MaterialRow; material: Material } =>
+          item.material !== null,
+      );
 
-    return mapped.length > 0 ? mapped : staticMaterials;
+    if (mapped.length === 0) return staticMaterials;
+
+    const publishedBySlug = new Map(
+      mapped
+        .filter((item) => item.row.status === "published")
+        .map((item) => [item.material.slug, item.material]),
+    );
+    const overriddenSlugs = new Set(mapped.map((item) => item.material.slug));
+    const staticSlugs = new Set(staticMaterials.map((item) => item.slug));
+
+    const merged: Material[] = staticMaterials
+      .filter((item) => !overriddenSlugs.has(item.slug) || publishedBySlug.has(item.slug))
+      .map((item) => publishedBySlug.get(item.slug) ?? item);
+
+    for (const item of mapped) {
+      if (item.row.status === "published" && !staticSlugs.has(item.material.slug)) {
+        merged.push(item.material);
+      }
+    }
+
+    return merged;
   } catch {
     return staticMaterials;
   }

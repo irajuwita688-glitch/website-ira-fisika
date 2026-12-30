@@ -11,11 +11,12 @@ import {
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SimulationLab } from "@/components/simulations/simulation-lab";
+import { LAB_IDS, type LabId } from "@/lib/labs";
 
 export const metadata: Metadata = {
   title: "Lab Simulasi Suhu & Kalor",
   description:
-    "Tiga simulasi interaktif: pemanasan air, pencampuran zat, dan es mencair. Pahami suhu, kalor jenis, Asas Black, dan kalor lebur lewat percobaan virtual.",
+    "Sembilan laboratorium virtual interaktif: termometer, pemuaian rel & bimetal, Asas Black dengan grafik, konduksi, konveksi, radiasi, plus pemanasan, pencampuran, dan es mencair.",
 };
 
 const guide = [
@@ -42,8 +43,10 @@ export default async function SimulationPage({
   searchParams: Promise<{ lab?: string | string[] }>;
 }) {
   const { lab } = await searchParams;
-  const initialLab =
-    lab === "mixing" ? "mixing" : lab === "ice" ? "ice" : "heating";
+  const requested = Array.isArray(lab) ? lab[0] : lab;
+  const initialLab: LabId = LAB_IDS.includes(requested as LabId)
+    ? (requested as LabId)
+    : "thermo";
 
   return (
     <div className="mx-auto w-full max-w-7xl px-5 pb-6 pt-8 sm:px-8">
@@ -52,23 +55,24 @@ export default async function SimulationPage({
           Beranda
         </Link>
         <span className="text-slate-300">/</span>
-        <span className="font-medium text-slate-700">Simulasi</span>
+        <span className="font-medium text-slate-700">Lab Simulasi</span>
       </nav>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[1.4fr_0.6fr] lg:items-end">
         <div>
           <span className="inline-flex items-center gap-2 rounded-full border border-slate-900/8 bg-white/80 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-600 backdrop-blur">
             <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
-            Lab virtual
+            Lab simulasi virtual
           </span>
           <h1 className="mt-4 text-4xl font-bold leading-[1.06] tracking-[-0.03em] text-slate-900 sm:text-5xl">
             Pegang variabelnya,{" "}
             <span className="text-gradient-warm">lihat hasilnya</span>.
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
-            Tiga eksperimen virtual untuk Suhu dan Kalor. Tidak perlu alat
-            laboratorium — cukup geser slider, jalankan pemanas, dan amati
-            perubahan suhu, gerak partikel, serta es yang mencair.
+            Sembilan eksperimen virtual untuk Suhu dan Kalor — enam di antaranya
+            berupa laboratorium 3D yang bisa diputar dan diperbesar. Geser slider,
+            pilih bahan, jalankan pemanas, selesaikan misi, dan amati perubahan
+            suhu, partikel, grafik, serta lengkungan logam secara langsung.
           </p>
         </div>
 

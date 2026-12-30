@@ -1,20 +1,33 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, BookOpen, Play, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, MousePointerClick, Play, Sparkles } from "lucide-react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
-import { PhysicsMascot } from "@/components/physics-mascot";
+import { useProfessor } from "@/components/professor/professor-provider";
+
+const ProfessorScene = dynamic(
+  () => import("@/components/professor/professor-scene"),
+  { ssr: false, loading: () => null },
+);
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
   show: { opacity: 1, y: 0 },
 };
 
-export function Hero({ materialCount = 5 }: { materialCount?: number }) {
+export function Hero({
+  materialCount = 5,
+  labCount = 9,
+}: {
+  materialCount?: number;
+  labCount?: number;
+}) {
   const reduceMotion = useReducedMotion();
+  const { mood, showTip, react } = useProfessor();
   const stats = [
     { value: String(materialCount), label: "Modul materi" },
-    { value: "3", label: "Simulasi virtual" },
+    { value: String(labCount), label: "Lab simulasi" },
     { value: "∞", label: "Rasa ingin tahu" },
   ];
 
@@ -76,8 +89,9 @@ export function Hero({ materialCount = 5 }: { materialCount?: number }) {
             >
               Saya <strong className="font-semibold text-slate-900">Ira Juwita</strong>,
               mahasiswa Universitas Nurul Huda. Di ruang ini saya merangkum materi
-              Suhu dan Kalor serta merancang simulasi virtual agar kelas fisika
-              terasa lebih hidup — bukan sekadar rumus di papan tulis.
+              Suhu dan Kalor, merancang lab simulasi 3D, dan menemani belajarmu
+              bersama Prof. Kalor — agar kelas fisika terasa lebih hidup, bukan
+              sekadar rumus di papan tulis.
             </motion.p>
 
             <motion.div
@@ -100,7 +114,7 @@ export function Hero({ materialCount = 5 }: { materialCount?: number }) {
                 <span className="grid h-6 w-6 place-items-center rounded-full bg-red-50 text-red-500 transition group-hover:bg-red-500 group-hover:text-white">
                   <Play className="h-3 w-3 fill-current" />
                 </span>
-                Coba simulasi
+                Coba lab 3D
               </Link>
             </motion.div>
 
@@ -128,7 +142,7 @@ export function Hero({ materialCount = 5 }: { materialCount?: number }) {
             transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
             className="relative"
           >
-            <div className="relative overflow-hidden rounded-[36px] border border-white/80 bg-white/60 p-5 shadow-soft backdrop-blur-xl sm:p-6">
+            <div className="hero-card-bg relative overflow-hidden rounded-[36px] border border-white/80 bg-white/60 p-5 shadow-soft backdrop-blur-xl sm:p-6">
               <div className="absolute inset-0 -z-10 bg-gradient-to-br from-blue-50/80 via-white/40 to-orange-50/70" />
               <div className="absolute -right-10 -top-12 h-40 w-40 rounded-full bg-orange-300/25 blur-3xl" />
               <div className="absolute -left-10 bottom-0 h-40 w-40 rounded-full bg-blue-300/30 blur-3xl" />
@@ -137,7 +151,7 @@ export function Hero({ materialCount = 5 }: { materialCount?: number }) {
                 <div className="flex items-center gap-2">
                   <span className="inline-flex h-2 w-2 rounded-full bg-emerald-500" />
                   <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
-                    Maskot kelas
+                    Maskot kelas 3D
                   </span>
                 </div>
                 <span className="rounded-full border border-slate-900/8 bg-white/80 px-2.5 py-1 text-[10px] font-semibold text-slate-500">
@@ -145,11 +159,25 @@ export function Hero({ materialCount = 5 }: { materialCount?: number }) {
                 </span>
               </div>
 
-              <div className="relative mt-2 pb-2">
-                <PhysicsMascot />
-              </div>
+              <button
+                type="button"
+                onClick={showTip}
+                aria-label="Sapa Prof. Kalor dan minta tips belajar"
+                className="group relative mt-1 block h-[280px] w-full cursor-pointer sm:h-[320px]"
+              >
+                <ProfessorScene
+                  mood={mood}
+                  className="h-full w-full"
+                  cameraPosition={[0, 0.02, 4.7]}
+                  fov={34}
+                />
+                <span className="pointer-events-none absolute bottom-1 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-slate-900/8 bg-white/85 px-3 py-1.5 text-[11px] font-semibold text-slate-700 shadow-sm backdrop-blur transition group-hover:border-blue-300 group-hover:text-blue-700">
+                  <MousePointerClick className="h-3.5 w-3.5" />
+                  Klik Prof. Kalor untuk tips
+                </span>
+              </button>
 
-              <div className="mt-2 rounded-2xl border border-white/70 bg-white/80 p-3.5 backdrop-blur">
+              <div className="mt-3 rounded-2xl border border-white/70 bg-white/80 p-3.5 backdrop-blur">
                 <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
                   <span>Dingin</span>
                   <span>Hangat</span>
@@ -160,9 +188,32 @@ export function Hero({ materialCount = 5 }: { materialCount?: number }) {
                   <span className="absolute left-1/2 top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-slate-900/80 bg-white shadow" />
                 </div>
                 <p className="mt-2.5 text-[11px] leading-relaxed text-slate-500">
-                  Gerakkan kursor — Prof. Kalor akan mengikuti, karena suhu pun
-                  selalu merespons perubahan energi.
+                  Gerakkan kursor — Prof. Kalor akan mengikuti. Dia menyapa di
+                  beranda, memuji saat kamu berhasil, dan menyemangati saat kamu
+                  belum tepat.
                 </p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      react(
+                        "wave",
+                        "Halo lagi! Senang kamu mampir. Mau mulai dari materi atau langsung ke lab 3D?",
+                        6000,
+                      )
+                    }
+                    className="rounded-full border border-slate-900/10 bg-white px-3 py-1.5 text-[11px] font-semibold text-slate-700 transition hover:border-blue-300 hover:text-blue-700"
+                  >
+                    Sapa dia
+                  </button>
+                  <button
+                    type="button"
+                    onClick={showTip}
+                    className="rounded-full bg-slate-900 px-3 py-1.5 text-[11px] font-semibold text-white transition hover:bg-slate-800"
+                  >
+                    Minta tips
+                  </button>
+                </div>
               </div>
             </div>
           </motion.div>

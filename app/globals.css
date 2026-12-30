@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     sans-serif;
@@ -373,4 +375,216 @@ input[type="range"].thermal-range::-moz-range-track {
   .aira-flame {
     animation: none !important;
   }
+}
+
+/* ---------- Mode gelap (tema terang tetap menjadi bawaan) ---------- */
+
+html.dark {
+  color-scheme: dark;
+  --color-paper: #0a1020;
+  --color-ink: #e8eefb;
+  --color-ink-soft: #c3cee2;
+  --color-ink-muted: #93a4c2;
+  --color-frost: #122036;
+  --color-cream: #2a1c14;
+  --shadow-soft: 0 24px 60px -28px rgba(2, 6, 23, 0.85);
+  --shadow-lift: 0 32px 80px -36px rgba(59, 130, 246, 0.45);
+  --shadow-ember: 0 30px 70px -30px rgba(239, 68, 68, 0.4);
+
+  /* Skala slate dibalik agar teks terang di atas latar gelap. */
+  --color-slate-50: #0f1729;
+  --color-slate-100: #162036;
+  --color-slate-200: #243352;
+  --color-slate-300: #3b4d70;
+  --color-slate-400: #7f90b3;
+  --color-slate-500: #9fb0cf;
+  --color-slate-600: #c2cee4;
+  --color-slate-700: #dbe4f5;
+  --color-slate-800: #edf2fc;
+  --color-slate-900: #f7faff;
+  --color-slate-950: #070c18;
+
+  --color-blue-50: #12213d;
+  --color-blue-100: #1a2f55;
+  --color-blue-200: #24406b;
+  --color-blue-500: #60a5fa;
+  --color-blue-600: #7cb0ff;
+  --color-blue-700: #a3c8ff;
+  --color-blue-800: #bfdbfe;
+  --color-blue-900: #dbeafe;
+  --color-sky-50: #0f2236;
+  --color-sky-200: #1e3a55;
+  --color-cyan-50: #0d2530;
+  --color-orange-50: #2a1b12;
+  --color-orange-100: #3a2517;
+  --color-orange-200: #4a2e1c;
+  --color-orange-600: #fdba74;
+  --color-orange-700: #fed7aa;
+  --color-orange-800: #fed7aa;
+  --color-orange-900: #ffedd5;
+  --color-orange-950: #ffedd5;
+  --color-amber-50: #2a2212;
+  --color-amber-100: #3a2e16;
+  --color-amber-200: #4a3a1c;
+  --color-amber-600: #fcd34d;
+  --color-amber-700: #fde68a;
+  --color-amber-800: #fde68a;
+  --color-amber-900: #fef3c7;
+  --color-emerald-50: #0f2a24;
+  --color-emerald-100: #143a30;
+  --color-emerald-200: #1d4a3d;
+  --color-emerald-600: #6ee7b7;
+  --color-emerald-700: #a7f3d0;
+  --color-emerald-800: #a7f3d0;
+  --color-emerald-900: #d1fae5;
+  --color-violet-50: #1e1a3c;
+  --color-violet-100: #2a2354;
+  --color-violet-200: #352c63;
+  --color-violet-600: #c4b5fd;
+  --color-violet-700: #ddd6fe;
+  --color-red-50: #2e161a;
+  --color-red-100: #3d1c22;
+  --color-red-200: #52242b;
+  --color-red-500: #f87171;
+  --color-red-600: #fca5a5;
+  --color-red-700: #fecaca;
+  --color-yellow-50: #2a2612;
+  --color-rose-50: #2f1622;
+  --color-green-50: #10281c;
+  --color-indigo-50: #191b3f;
+  --color-fuchsia-50: #2a1630;
+  --color-teal-50: #0d2828;
+}
+
+html.dark body {
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(circle at 8% -10%, rgba(59, 130, 246, 0.18), transparent 42%),
+    radial-gradient(circle at 92% 4%, rgba(249, 115, 22, 0.12), transparent 38%),
+    radial-gradient(circle at 50% 120%, rgba(99, 102, 241, 0.14), transparent 55%);
+}
+
+html.dark ::selection {
+  background: rgba(248, 113, 113, 0.32);
+  color: #fff1f2;
+}
+
+html.dark .bg-white {
+  background-color: #121c33;
+}
+
+html.dark .bg-white\/95 {
+  background-color: rgb(18 28 51 / 0.96);
+}
+html.dark .bg-white\/90 {
+  background-color: rgb(18 28 51 / 0.9);
+}
+html.dark .bg-white\/85 {
+  background-color: rgb(18 28 51 / 0.88);
+}
+html.dark .bg-white\/80 {
+  background-color: rgb(18 28 51 / 0.82);
+}
+html.dark .bg-white\/75 {
+  background-color: rgb(18 28 51 / 0.78);
+}
+html.dark .bg-white\/70 {
+  background-color: rgb(18 28 51 / 0.72);
+}
+html.dark .bg-white\/60 {
+  background-color: rgb(18 28 51 / 0.64);
+}
+html.dark .bg-white\/50 {
+  background-color: rgb(18 28 51 / 0.55);
+}
+
+html.dark .hover\:bg-white:hover {
+  background-color: #18233d;
+}
+
+/* Gradien yang memakai putih sebagai titik tengah/ujung ikut gelap. */
+html.dark .from-white {
+  --tw-gradient-from: #121c33;
+}
+html.dark .via-white {
+  --tw-gradient-via: #121c33;
+}
+html.dark .via-white\/40 {
+  --tw-gradient-via: rgb(18 28 51 / 0.4);
+}
+html.dark .to-white {
+  --tw-gradient-to: #121c33;
+}
+
+/* Scrim (label transparan) di atas kanvas 3D gelap tetap gelap agar teks putih terbaca. */
+html.dark .bg-slate-900\/40 {
+  background-color: rgb(15 23 42 / 0.4);
+}
+html.dark .bg-slate-900\/55 {
+  background-color: rgb(15 23 42 / 0.55);
+}
+html.dark .bg-slate-900\/60 {
+  background-color: rgb(15 23 42 / 0.6);
+}
+html.dark .bg-slate-900\/80 {
+  background-color: rgb(15 23 42 / 0.8);
+}
+html.dark .bg-slate-900\/90 {
+  background-color: rgb(15 23 42 / 0.9);
+}
+
+/* Tombol utama (latar slate-900 + teks putih) menjadi tombol terang di mode gelap. */
+html.dark .bg-slate-900.text-white {
+  background-color: #e8eefc;
+  color: #0b1222;
+  box-shadow: 0 14px 34px -20px rgba(226, 232, 240, 0.55);
+}
+
+html.dark .glass {
+  background: rgba(18, 28, 51, 0.72);
+  border-color: rgba(148, 163, 184, 0.16);
+}
+
+html.dark .surface-card {
+  background: #121c33;
+  border-color: rgba(148, 163, 184, 0.14);
+  box-shadow: 0 1px 2px rgba(2, 6, 23, 0.4);
+}
+
+html.dark .hairline {
+  background-image: linear-gradient(
+    to right,
+    transparent,
+    rgba(148, 163, 184, 0.22) 18%,
+    rgba(148, 163, 184, 0.22) 82%,
+    transparent
+  );
+}
+
+html.dark [class~="border-white/80"],
+html.dark [class~="border-white/70"] {
+  border-color: rgba(148, 163, 184, 0.2);
+}
+
+html.dark .bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+}
+
+html.dark .text-gradient-warm {
+  background-image: linear-gradient(102deg, #7cb0ff 0%, #c4b5fd 32%, #fca5a5 68%, #fdba74 100%);
+}
+
+html.dark .text-gradient-cool {
+  background-image: linear-gradient(100deg, #93c5fd, #60a5fa 55%, #67e8f9);
+}
+
+html.dark .hero-card-bg {
+  background-image: linear-gradient(135deg, rgba(30, 58, 138, 0.45), rgba(18, 28, 51, 0.5) 45%, rgba(124, 45, 18, 0.4));
+}
+
+html.dark input[type="range"].thermal-range::-webkit-slider-thumb {
+  background: #e2e8f0;
+  border-color: #f87171;
 }

@@ -24,7 +24,13 @@ export type ContentBlock =
       latex?: string;
     };
 
-export type MaterialIcon = "thermometer" | "gauge" | "flame" | "scale" | "waves";
+export type MaterialIcon =
+  | "thermometer"
+  | "gauge"
+  | "flame"
+  | "scale"
+  | "waves"
+  | "expand";
 
 export type Material = {
   slug: string;
@@ -62,6 +68,10 @@ export const materials: Material[] = [
       "Membedakan suhu, kalor, dan energi dalam.",
       "Membaca hasil pengukuran termometer dengan ketelitian yang benar.",
     ],
+    simulation: {
+      href: "/simulasi?lab=thermo",
+      label: "Buka lab Termometer 3D",
+    },
     content: [
       {
         type: "paragraph",
@@ -167,6 +177,10 @@ export const materials: Material[] = [
       "Mengonversi suhu antar skala dengan perbandingan yang konsisten.",
       "Menjelaskan mengapa skala Kelvin tidak menggunakan derajat.",
     ],
+    simulation: {
+      href: "/simulasi?lab=thermo",
+      label: "Latihan konversi di lab Termometer 3D",
+    },
     content: [
       {
         type: "paragraph",
@@ -241,6 +255,161 @@ export const materials: Material[] = [
     ],
   },
   {
+    slug: "pemuaian-zat",
+    title: "Pemuaian Zat: Padat, Cair, dan Gas",
+    summary:
+      "Mengapa rel kereta api diberi celah dan jembatan dipasang dengan celah muai? Pelajari muai panjang, luas, volume, serta prinsip bimetal.",
+    category: "Pemuaian",
+    level: "Menengah",
+    readingTime: 8,
+    accent: "cool",
+    icon: "expand",
+    tags: ["pemuaian", "muai panjang", "bimetal", "rel kereta"],
+    updatedAt: "20 November 2026",
+    formulaPreview: "\\Delta L = L_0\\,\\alpha\\,\\Delta T",
+    objectives: [
+      "Menjelaskan penyebab pemuaian ditinjau dari gerak partikel.",
+      "Menghitung muai panjang, muai luas, dan muai volume suatu benda.",
+      "Menerapkan prinsip bimetal pada peralatan sehari-hari.",
+    ],
+    simulation: {
+      href: "/simulasi?lab=expansion",
+      label: "Buka lab Pemuaian 3D",
+    },
+    content: [
+      {
+        type: "paragraph",
+        text: "Hampir semua benda memuai ketika dipanaskan dan menyusut ketika didinginkan. Penyebabnya sama dengan yang membuat suhu naik: partikel bergetar lebih cepat sehingga jarak rata-rata antarpartikel bertambah. Pada zat padat, pertambahan ukuran ini bisa sangat kecil tetapi gayanya luar biasa besar jika tertahan.",
+      },
+      {
+        type: "heading",
+        text: "Muai panjang: mengapa rel kereta diberi celah",
+      },
+      {
+        type: "paragraph",
+        text: "Sebuah batang dengan panjang awal L₀ yang mengalami kenaikan suhu ΔT akan bertambah panjang sebesar ΔL. Besarnya pertambahan bergantung pada panjang awal, kenaikan suhu, dan sifat bahan yang disebut koefisien muai panjang (α).",
+      },
+      {
+        type: "formula",
+        latex: "L = L_0 + \\Delta L, \\qquad \\Delta L = L_0\\,\\alpha\\,\\Delta T",
+        caption:
+          "α menyatakan pertambahan panjang tiap satuan panjang untuk setiap kenaikan 1 °C. Satuannya /°C atau K⁻¹.",
+      },
+      {
+        type: "table",
+        headers: ["Bahan", "α (×10⁻⁶/°C)", "Catatan"],
+        rows: [
+          ["Invar", "1,2", "Hampir tidak memuai, dipakai untuk bimetal"],
+          ["Kaca", "9", "Pyrex lebih kecil daripada kaca biasa"],
+          ["Baja", "11", "Bahan rel kereta dan jembatan"],
+          ["Tembaga", "17", "Kabel listrik dan pipa panas"],
+          ["Kuningan", "19", "Alat musik tiup dan bimetal"],
+          ["Aluminium", "24", "Mudah memuai, ringan"],
+        ],
+        caption:
+          "Makin besar α, makin besar pertambahan panjang untuk ΔT yang sama.",
+      },
+      {
+        type: "example",
+        title: "Contoh: celah muai rel kereta",
+        question:
+          "Rel kereta baja sepanjang 50 m dipasang pada suhu 20 °C. Jika suhu siang hari naik menjadi 60 °C dan α baja 11 × 10⁻⁶/°C, berapa pertambahan panjang tiap batang rel?",
+        solution:
+          "Kenaikan suhu ΔT = 60 − 20 = 40 °C. Gunakan rumus muai panjang dengan L₀ = 50 m.",
+        latex:
+          "\\Delta L = 50 \\times 11\\times10^{-6} \\times 40 = 0{,}022\\ \\text{m} = 22\\ \\text{mm}",
+      },
+      {
+        type: "paragraph",
+        text: "Dua puluh dua milimeter mungkin terdengar kecil, tetapi jika tidak disediakan celah muai, tekanan antarbatang rel bisa sangat besar dan membuat rel melengkung. Karena itu pula jembatan logam dipasang pada bantalan karet atau rol, dan jaringan kabel listrik dipasang agak melengkung.",
+      },
+      {
+        type: "heading",
+        text: "Muai luas dan muai volume",
+      },
+      {
+        type: "paragraph",
+        text: "Karena benda memuai ke segala arah, pelat memuai pada panjang dan lebarnya (muai luas), sedangkan balok memuai pada tiga arah (muai volume). Untuk zat padat, koefisien muai luas β ≈ 2α dan koefisien muai volume γ ≈ 3α.",
+      },
+      {
+        type: "formula",
+        latex:
+          "\\Delta A = A_0\\,\\beta\\,\\Delta T, \\quad \\Delta V = V_0\\,\\gamma\\,\\Delta T, \\quad \\beta \\approx 2\\alpha, \\quad \\gamma \\approx 3\\alpha",
+        caption:
+          "A₀ dan V₀ adalah luas dan volume awal; β koefisien muai luas; γ koefisien muai volume.",
+      },
+      {
+        type: "example",
+        title: "Contoh: kubah jembatan memuai",
+        question:
+          "Sebuah pelat aluminium berluas 2 m² dipanaskan 50 °C. Jika α aluminium 24 × 10⁻⁶/°C, berapa pertambahan luasnya?",
+        solution:
+          "Hitung β ≈ 2α = 48 × 10⁻⁶/°C, lalu gunakan rumus muai luas.",
+        latex:
+          "\\Delta A = 2 \\times 48\\times10^{-6} \\times 50 = 4{,}8\\times10^{-3}\\ \\text{m}^2 = 48\\ \\text{cm}^2",
+      },
+      {
+        type: "list",
+        items: [
+          "Zat cair hanya mengalami muai volume. Koefisien muai volume air sekitar 2,1 × 10⁻⁴/°C, jauh lebih besar daripada zat padat.",
+          "Gas memuai paling besar. Pada tekanan tetap, koefisien muai volume gas ≈ 3,67 × 10⁻³/°C, yaitu 1/273 per °C.",
+          "Air memiliki perilaku istimewa: antara 0 °C dan 4 °C air justru menyusut saat dipanaskan, sehingga massa jenisnya terbesar di 4 °C.",
+        ],
+      },
+      {
+        type: "callout",
+        title: "Massa jenis berubah saat memuai",
+        text: "Massa benda tidak berubah ketika memuai, tetapi volumenya bertambah sehingga massa jenisnya ρ = m/V mengecil. Inilah kunci mengapa zat cair atau gas yang dipanaskan bisa naik dan membentuk arus konveksi.",
+        tone: "cool",
+      },
+      {
+        type: "heading",
+        text: "Bimetal: dua logam yang berbeda pendapat",
+      },
+      {
+        type: "paragraph",
+        text: "Strip bimetal dibuat dengan menyatukan dua logam yang koefisien muainya berbeda. Saat dipanaskan, logam dengan α lebih besar memanjang lebih banyak sehingga berada di sisi luar lengkungan; logam dengan α lebih kecil tetap di sisi dalam. Makin besar selisih α dan makin tinggi ΔT, makin tajam lengkungannya.",
+      },
+      {
+        type: "formula",
+        latex:
+          "\\Delta\\alpha = \\alpha_2 - \\alpha_1 \\;\\Rightarrow\\; \\text{lengkungan} \\propto \\Delta\\alpha\\,\\Delta T",
+        caption:
+          "Lengkungan strip bimetal sebanding dengan selisih koefisien muai dan kenaikan suhu.",
+      },
+      {
+        type: "list",
+        items: [
+          "Termostat setrika listrik: lengkungan bimetal memutus arus saat suhu sudah cukup tinggi.",
+          "Termometer bimetal: ujung strip dihubungkan ke jarum penunjuk suhu.",
+          "Alarm kebakaran: bimetal melengkung dan menyentuh kontak listrik ketika suhu ruangan naik.",
+          "Sakelar lampu kedip (flasher) pada lampu sein kendaraan.",
+        ],
+      },
+      {
+        type: "steps",
+        items: [
+          {
+            title: "Kenali besaran yang diketahui",
+            text: "Tulis L₀ atau V₀, α, dan ΔT dalam satuan yang konsisten. Ingat mengubah cm ke m atau mm ke m.",
+          },
+          {
+            title: "Pilih rumus muai yang tepat",
+            text: "Satu dimensi gunakan ΔL = L₀αΔT, dua dimensi ΔA = A₀βΔT dengan β ≈ 2α, tiga dimensi ΔV = V₀γΔT dengan γ ≈ 3α.",
+          },
+          {
+            title: "Periksa kewajaran hasil",
+            text: "Pemuaian zat padat biasanya hanya sepersekoloh sampai seperseribu ukuran awal. Jika hasilmu jauh lebih besar, periksa satuan dan pangkat 10.",
+          },
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Ingin melihat rel melengkung dan strip bimetal menekuk secara langsung? Buka Lab Pemuaian 3D, pilih bahan dan pasangan logam, lalu atur ΔT sampai misi selesai.",
+      },
+    ],
+  },
+  {
     slug: "kalor-jenis-dan-kapasitas",
     title: "Kalor Jenis & Kapasitas Kalor",
     summary:
@@ -260,7 +429,7 @@ export const materials: Material[] = [
     ],
     simulation: {
       href: "/simulasi?lab=heating",
-      label: "Coba simulasi pemanasan air",
+      label: "Coba eksperimen pemanasan",
     },
     content: [
       {
@@ -381,8 +550,8 @@ export const materials: Material[] = [
       "Menjelaskan syarat berlakunya Asas Black.",
     ],
     simulation: {
-      href: "/simulasi?lab=mixing",
-      label: "Coba simulasi pencampuran zat",
+      href: "/simulasi?lab=black",
+      label: "Buka lab Asas Black 3D",
     },
     content: [
       {
@@ -499,6 +668,10 @@ export const materials: Material[] = [
       "Menerapkan persamaan laju konduksi pada soal sederhana.",
       "Menjelaskan penerapan ketiga mekanisme dalam kehidupan sehari-hari.",
     ],
+    simulation: {
+      href: "/simulasi?lab=conduction",
+      label: "Buka lab Konduksi, Konveksi & Radiasi 3D",
+    },
     content: [
       {
         type: "paragraph",

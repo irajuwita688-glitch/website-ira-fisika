@@ -1,6 +1,8 @@
 import { Info, Lightbulb, PenLine } from "lucide-react";
 import type { ContentBlock } from "@/lib/materials";
 import { Formula } from "@/components/formula";
+import { MiniSim } from "@/components/mini-sims";
+import { getHeadingExtra } from "@/lib/material-extras";
 import { slugify } from "@/lib/utils";
 
 const calloutTones = {
@@ -27,7 +29,13 @@ const calloutTones = {
   },
 } as const;
 
-export function MaterialContent({ blocks }: { blocks: ContentBlock[] }) {
+export function MaterialContent({
+  blocks,
+  slug,
+}: {
+  blocks: ContentBlock[];
+  slug?: string;
+}) {
   return (
     <div className="space-y-5">
       {blocks.map((block, index) => {
@@ -42,16 +50,44 @@ export function MaterialContent({ blocks }: { blocks: ContentBlock[] }) {
               </p>
             );
 
-          case "heading":
+          case "heading": {
+            const extra = slug ? getHeadingExtra(slug, block.text) : undefined;
             return (
-              <h2
-                key={index}
-                id={block.id ?? slugify(block.text)}
-                className="scroll-mt-28 pt-6 font-display text-2xl font-bold leading-snug text-slate-900 sm:text-[1.7rem]"
-              >
-                {block.text}
-              </h2>
+              <div key={index} className="space-y-5">
+                <h2
+                  id={block.id ?? slugify(block.text)}
+                  className="scroll-mt-28 pt-6 font-display text-2xl font-bold leading-snug text-slate-900 sm:text-[1.7rem]"
+                >
+                  {block.text}
+                </h2>
+
+                {extra && (
+                  <>
+                    <aside className="relative overflow-hidden rounded-2xl border border-amber-200/70 bg-amber-50/70 p-4 sm:p-5">
+                      <div className="flex gap-3">
+                        <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-amber-100 text-amber-700">
+                          <Lightbulb className="h-4 w-4" />
+                        </span>
+                        <div>
+                          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-amber-700">
+                            Analogi sehari-hari
+                          </p>
+                          <p className="mt-1.5 text-sm leading-relaxed text-slate-700">
+                            {extra.analogy}
+                          </p>
+                        </div>
+                      </div>
+                    </aside>
+                    <MiniSim
+                      id={extra.sim}
+                      title={extra.simTitle}
+                      hint={extra.simHint}
+                    />
+                  </>
+                )}
+              </div>
             );
+          }
 
           case "formula":
             return (
